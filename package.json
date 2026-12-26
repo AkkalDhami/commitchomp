@@ -1,0 +1,44 @@
+{
+  "name": "commitchomp-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.8.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:app": "pnpm --filter docs dev",
+    "dev:commitchomp": "pnpm --filter commitchomp dev",
+    "build:app": "pnpm --filter docs build",
+    "build:commitchomp": "pnpm --filter commitchomp build",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:fix": "eslint . --fix",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yml,yaml,css,html}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "husky": "^9.0.0",
+    "lint-staged": "^16.0.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^5.7.0"
+  }
+}
