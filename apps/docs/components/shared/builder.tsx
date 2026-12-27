@@ -5,6 +5,7 @@ import { CommitChomp } from "commitchomp/react"
 import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
 
 import {
   InputGroup,
@@ -20,6 +21,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react"
 import Link from "next/link"
 import { buttonVariants } from "../ui/button"
 import { ThemeSelect } from "./theme-select"
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr"
 
 export function Builder() {
   const [input, setInput] = useState("akkaldhami")
@@ -93,6 +95,32 @@ export function Builder() {
             >
               Start chomping <ArrowRightIcon size={32} />
             </Link>
+          </div>
+          <div className="text-center text-sm leading-7 text-muted-foreground">
+            <p className="hidden pointer-fine:block">
+              <Kbd>P</Kbd> to play ·{" "}
+              <KbdGroup>
+                <Kbd>
+                  <ArrowLeftIcon size={32} />
+                </Kbd>
+                <Kbd>↑</Kbd>
+                <Kbd>↓</Kbd>
+                <Kbd>
+                  <ArrowRightIcon size={32} />
+                </Kbd>
+              </KbdGroup>{" "}
+              or{" "}
+              <KbdGroup>
+                <Kbd>W</Kbd>
+                <Kbd>A</Kbd>
+                <Kbd>S</Kbd>
+                <Kbd>D</Kbd>
+              </KbdGroup>{" "}
+              to steer · <Kbd>Q</Kbd> or <Kbd>Esc</Kbd> to quit
+            </p>
+            <p className="pointer-fine:hidden">
+              Swipe or use the buttons to steer.
+            </p>
           </div>
         </CardContent>
       </Card>
