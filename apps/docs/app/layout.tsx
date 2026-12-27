@@ -5,8 +5,8 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import { cn } from "@/lib/utils"
 import { SITE } from "@/lib/site"
-import { Metadata, Route, Viewport } from "next"
-import Link from "next/link"
+import { Metadata, Viewport } from "next"
+import { Footer } from "@/components/layouts/footer"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -57,16 +57,7 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
-        <footer className="container mx-auto max-w-2xl px-4 py-10 text-sm text-muted-foreground">
-          <Link
-            className="underline text-foreground decoration-muted-foreground hover:decoration-foreground underline-offset-4"
-            href={SITE.repo as Route}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source on GitHub
-          </Link>
-        </footer>
+        <Footer />
       </body>
     </html>
   )
