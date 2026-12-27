@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="commitchomp">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .day { fill: #ebedf0; }
+    .t1 { fill: #9be9a8; }
+    .t2 { fill: #6fd68a; }
+    .t3 { fill: #40c463; }
+    .t4 { fill: #30a14e; }
+    .head { fill: #216e39; }
+    .eye { fill: #ffffff; }
+    .food { fill: #40c463; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .day { fill: #1c2430; }
+      .t1 { fill: #0e6b33; }
+      .t2 { fill: #178a3c; }
+      .t3 { fill: #26a641; }
+      .t4 { fill: #30bf4a; }
+      .head { fill: #39d353; }
+      .eye { fill: #0d1117; }
+      .food { fill: #7ee787; }
+    }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="63" height="63" rx="14"/>
+  <path class="day" d="M7 7h11v11H7zM20 7h11v11H20zM33 7h11v11H33zM46 7h11v11H46zM7 20h11v11H7zM7 33h11v11H7zM33 33h11v11H33zM46 33h11v11H46zM33 46h11v11H33zM46 46h11v11H46z"/>
+  <rect class="t1" x="7" y="46" width="11" height="11" rx="3"/>
+  <rect class="t2" x="20" y="46" width="11" height="11" rx="3"/>
+  <rect class="t3" x="20" y="33" width="11" height="11" rx="3"/>
+  <rect class="t4" x="20" y="20" width="11" height="11" rx="3"/>
+  <path class="head" d="M36 20h8l-6 5.5 6 5.5h-8a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3z"/>
+  <circle class="eye" cx="37" cy="23" r="1.5"/>
+  <rect class="food" x="46" y="20" width="11" height="11" rx="3"/>
+</svg>
