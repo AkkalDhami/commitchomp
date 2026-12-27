@@ -72,7 +72,7 @@ export function CopyButton({
       }}
       disabled={state === "done"}
       className={cn(
-        "group/icon absolute right-0 flex cursor-pointer items-center justify-center rounded-md px-1.75 py-1.75 text-muted-foreground transition-[color,box-shadow] outline-none hover:text-primary focus:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed",
+        "group/icon absolute top-4 right-4 flex cursor-pointer items-center justify-center rounded-md p-1.75 text-muted-foreground transition-[color,box-shadow] outline-none hover:text-primary focus:z-10 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed",
         "duration-100 ease-in-out",
         "hover:bg-muted",
         state === "idle" && "backdrop-blur-2xl",
