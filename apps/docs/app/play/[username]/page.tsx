@@ -1,3 +1,4 @@
+import { PlayThemeSelect } from "@/components/shared/play-theme-select"
 import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Heading } from "@/components/ui/heading"
@@ -44,15 +45,18 @@ export default async function Play({
             </p>
           </div>
         </div>
-        <Link
-          href={`https://github.com/${username}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={buttonVariants({ variant: "outline", size: "sm" })}
-        >
-          GitHub profile
-          <ArrowUpRightIcon size={32} />
-        </Link>
+        <div className="flex items-center gap-3">
+          <PlayThemeSelect value={parseTheme(theme)} />
+          <Link
+            href={`https://github.com/${username}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            GitHub profile
+            <ArrowUpRightIcon size={32} />
+          </Link>
+        </div>
       </header>
 
       <div className="p-2">

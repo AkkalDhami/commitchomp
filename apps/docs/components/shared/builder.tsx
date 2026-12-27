@@ -1,17 +1,11 @@
 "use client"
 
-import { themes, type ThemeName } from "commitchomp"
+import { type ThemeName } from "commitchomp"
 import { CommitChomp } from "commitchomp/react"
 import { useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+
 import {
   InputGroup,
   InputGroupAddon,
@@ -25,6 +19,7 @@ import { CopyButton } from "./copy-button"
 import { ArrowRightIcon } from "@phosphor-icons/react"
 import Link from "next/link"
 import { buttonVariants } from "../ui/button"
+import { ThemeSelect } from "./theme-select"
 
 export function Builder() {
   const [input, setInput] = useState("akkaldhami")
@@ -77,26 +72,7 @@ export function Builder() {
 
         <div className="grid gap-2.5">
           <Label htmlFor="theme">Theme</Label>
-          <Select
-            value={theme}
-            onValueChange={(value) => value && setTheme(value as ThemeName)}
-          >
-            <SelectTrigger id="theme" className="w-full capitalize sm:w-40">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {Object.keys(themes).map((key) => (
-                <SelectItem key={key} value={key} className="capitalize">
-                  <span
-                    aria-hidden
-                    className="mt-1 size-3 rounded-full"
-                    style={{ background: themes[key as ThemeName].primary }}
-                  />
-                  {key}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <ThemeSelect value={theme} onChange={setTheme} />
         </div>
       </form>
 
