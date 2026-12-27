@@ -30,9 +30,9 @@ export function ThemeToggle({ className }: { className?: string }) {
     <Button
       onClick={toggleTheme}
       variant="ghost"
-      size={"icon-sm"}
+      size={"icon"}
       className={cn(
-        "relative text-muted-foreground hover:bg-transparent hover:text-foreground dark:hover:bg-transparent",
+        "relative text-foreground hover:bg-transparent dark:hover:bg-transparent",
         className
       )}
       aria-label="Toggle theme"
@@ -44,8 +44,8 @@ export function ThemeToggle({ className }: { className?: string }) {
         <CircleHalfIcon
           size={20}
           strokeWidth="2px"
-          weight="duotone"
-          className="size-4"
+          weight="fill"
+          className="size-5"
         />
       </div>
     </Button>
