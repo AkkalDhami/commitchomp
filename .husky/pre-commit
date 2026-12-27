@@ -9,4 +9,4 @@ fi
 
 echo "🔍 Running lint-staged..."
 
-# pnpm precommit
+pnpm precommit

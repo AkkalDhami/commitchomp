@@ -25,7 +25,7 @@ export default async function Play({
   const { theme, year } = await searchParams
 
   return (
-    <Container className="space-y-8 max-w-3xl py-6">
+    <Container className="max-w-3xl space-y-8 py-6">
       <Link
         href="/"
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
