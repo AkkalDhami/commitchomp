@@ -2,8 +2,13 @@ import { PlayThemeSelect } from "@/components/shared/play-theme-select"
 import { buttonVariants } from "@/components/ui/button"
 import { Container } from "@/components/ui/container"
 import { Heading } from "@/components/ui/heading"
+import { Kbd, KbdGroup } from "@/components/ui/kbd"
 import { parseTheme, parseYear, validUser } from "@/lib/params"
-import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr"
+import {
+  ArrowLeftIcon,
+  ArrowUpRightIcon,
+  ArrowRightIcon,
+} from "@phosphor-icons/react/ssr"
 import { CommitChomp } from "commitchomp/react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -69,11 +74,32 @@ export default async function Play({
           showBest
         />
       </div>
-
-      <p className="text-center text-sm text-muted-foreground">
-        Arrow keys or WASD to steer, Esc to quit. On a phone, swipe or use the
-        buttons.
-      </p>
+      <div className="space-y-2 text-center text-sm leading-7 text-muted-foreground">
+        <p className="hidden pointer-fine:block">
+          <Kbd>P</Kbd> to play ·{" "}
+          <KbdGroup>
+            <Kbd>
+              <ArrowLeftIcon size={32} />
+            </Kbd>
+            <Kbd>↑</Kbd>
+            <Kbd>↓</Kbd>
+            <Kbd>
+              <ArrowRightIcon size={32} />
+            </Kbd>
+          </KbdGroup>{" "}
+          or{" "}
+          <KbdGroup>
+            <Kbd>W</Kbd>
+            <Kbd>A</Kbd>
+            <Kbd>S</Kbd>
+            <Kbd>D</Kbd>
+          </KbdGroup>{" "}
+          to steer · <Kbd>Q</Kbd> or <Kbd>Esc</Kbd> to quit
+        </p>
+        <p className="pointer-fine:hidden">
+          Swipe or use the buttons to steer.
+        </p>
+      </div>
     </Container>
   )
 }
