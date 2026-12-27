@@ -23,6 +23,8 @@ import { validUser } from "@/lib/params"
 import { SITE } from "@/lib/site"
 import { CopyButton } from "./copy-button"
 import { ArrowRightIcon } from "@phosphor-icons/react"
+import Link from "next/link"
+import { buttonVariants } from "../ui/button"
 
 export function Builder() {
   const [input, setInput] = useState("akkaldhami")
@@ -64,7 +66,6 @@ export function Builder() {
             <InputGroupAddon align="inline-end">
               <InputGroupButton
                 type="submit"
-                // size={"icon-sm"}
                 variant="default"
                 disabled={!validUser(input.trim())}
               >
@@ -108,6 +109,15 @@ export function Builder() {
             showTotal
             showBest
           />
+
+          <div className="flex justify-end">
+            <Link
+              href={`/play/${username}?theme=${theme}`}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Start chomping <ArrowRightIcon size={32} />
+            </Link>
+          </div>
         </CardContent>
       </Card>
 
