@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
-  - commitchomp@0.0.2
+  - commitchomp@0.0.2 || 0.0.3
 
 packages:
   - "apps/*"
