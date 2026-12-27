@@ -1,87 +1,73 @@
-"use client"
-
-import { themes } from "commitchomp"
-import { useEffect, useState } from "react"
-import { validUser } from "@/lib/params"
+import { Header } from "@/components/layouts/header"
+import { Builder } from "@/components/shared/builder"
 import { Container } from "@/components/ui/container"
-import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { Heading } from "@/components/ui/heading"
 import { SubHeading } from "@/components/ui/sub-heading"
-import Link from "next/link"
-import { Route } from "next"
+import { SITE } from "@/lib/site"
+import type { Metadata } from "next"
 
-const items = Object.keys(themes).map((key) => ({
-  value: key,
-  label: key,
-}))
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: "/", title: SITE.title, description: SITE.description },
+}
+
+const FAQ = [
+  [
+    "Can the game run inside a GitHub README?",
+    "No. GitHub blocks scripts, so the README shows an image that links to the game.",
+  ],
+  ["Is it free?", "Yes. commitchomp is open source under the MIT license."],
+  ["Do I need to sign in?", "No. You only enter a public GitHub username."],
+  [
+    "Does it work on phones?",
+    "Yes. Swipe on the graph or use the on-screen buttons.",
+  ],
+]
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  applicationCategory: "GameApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+}
 
 export default function Home() {
-  const [username, setUsername] = useState("akkaldhami")
-  const [theme, setTheme] = useState("github")
-  const [origin, setOrigin] = useState("")
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setOrigin(window.location.origin), [])
-
-  const name = username.trim()
-  const preview = `${origin}/preview/${name}.svg?theme=${theme}`
-  const play = `${origin}/play/${name}?theme=${theme}`
-  const snippet = `<a href="${play}">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="${preview}&mode=dark">
-    <img alt="Play snake on my contributions" src="${preview}">
-  </picture>
-</a>`
-
   return (
-    <main className="p-12">
-      <Container className="space-y-4">
-        <Heading>Play snake on your contributions</Heading>
-        <Input
-          aria-label="GitHub username"
-          placeholder="GitHub username"
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-        />
+    <Container className="space-y-12 py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Header />
+      <div className="space-y-6">
+        <Heading as="h1">Play snake on your GitHub contribution graph</Heading>
+        <SubHeading>{SITE.description}</SubHeading>
+      </div>
 
-        <Select items={items}>
-          <SelectTrigger className="w-45">
-            <SelectValue placeholder="Theme" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              {items.map((item) => (
-                <SelectItem
-                  key={item.value}
-                  onClick={() => setTheme(item.value)}
-                  value={item.value}
-                >
-                  {item.label}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+      <Builder />
 
-        {validUser(name) && (
-          <>
-            <p>
-              <Link href={play as Route} className="underline underline-offset-4">Play your graph</Link>
-            </p>
-            <SubHeading>Paste this into your GitHub README:</SubHeading>
-            <pre className="scroll-fade-x scrollbar-none overflow-x-auto rounded-lg border p-4 font-mono wrap-break-word text-muted-foreground">
-              <code>{snippet}</code>
-            </pre>
-          </>
-        )}
-      </Container>
-    </main>
+      <section className="space-y-5">
+        <Heading>How to add it to your profile</Heading>
+        <ol className="list-decimal space-y-1.5 pl-5 text-muted-foreground">
+          <li>Enter your GitHub username and pick a theme.</li>
+          <li>Copy the README snippet.</li>
+          <li>Paste it into your profile README and commit.</li>
+        </ol>
+      </section>
+
+      <section className="space-y-6">
+        <Heading>Questions</Heading>
+        {FAQ.map(([question, answer]) => (
+          <div key={question} className="space-y-2.5">
+            <SubHeading as="h3">{question}</SubHeading>
+            <p className="text-muted-foreground">{answer}</p>
+          </div>
+        ))}
+      </section>
+    </Container>
   )
 }
