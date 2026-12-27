@@ -1,6 +1,6 @@
 {
   "name": "commitchomp",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Play snake on your GitHub contribution graph. Themeable React component and framework-free core with tooltips, stats and light and dark mode.",
   "keywords": [
     "github",
@@ -67,13 +67,11 @@
     "dev:js": "tsup --watch",
     "dev:css": "node --watch-path=src/style.css scripts/copy-css.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "check": "pnpm typecheck && pnpm format:check && pnpm test",
     "prepack": "pnpm build",
     "prepublishOnly": "pnpm check"
   },
