@@ -24,7 +24,7 @@ function FooterLink({ label, href }: { label: string; href: string }) {
 export function Footer() {
   return (
     <footer className="bg-background">
-      <p className="mx-auto w-full max-w-2xl px-4 py-8 text-center text-sm leading-6 text-balance text-muted-foreground">
+      <p className="mx-auto w-full max-w-3xl px-4 py-8 text-center text-sm leading-6 text-balance text-muted-foreground">
         © {new Date().getFullYear()} {SITE.name} · Built by{" "}
         <FooterLink {...FOOTER_LINKS.creator} />. Source code on{" "}
         <FooterLink {...FOOTER_LINKS.github} />, package on{" "}
