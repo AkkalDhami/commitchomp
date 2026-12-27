@@ -65,6 +65,8 @@ export type CommitChompProps = {
   theme?: ThemeName | Theme
   /** true: the snake wraps at the edges. false: hitting an edge ends the game. Default: true. */
   wrap?: boolean
+  /** Show the Play and Quit buttons. Default: true. */
+  showButtons?: boolean
   /** Ways to steer the snake. */
   controls?: {
     /** Arrow keys and WASD, Esc quits. Default: true. */
@@ -73,6 +75,11 @@ export type CommitChompProps = {
     swipe?: boolean
     /** D-pad: "touch" (touch screens only), true (always) or false. Default: "touch". */
     buttons?: boolean | "touch"
+
+    /** Key that starts a game. Default: "p". */
+    playKey?: string | false
+    /** Key that quits, besides Esc. Default: "q". */
+    quitKey?: string | false
   }
   /** Show month names above the graph. Default: false. */
   showMonths?: boolean
@@ -153,6 +160,7 @@ export function CommitChomp({
   className,
   style,
   onGameOver,
+  showButtons = true,
 }: CommitChompProps) {
   const data = useContributions(contributions ? undefined : username, {
     year,
@@ -188,9 +196,17 @@ export function CommitChomp({
   const gridRef = React.useRef<HTMLDivElement>(null)
   const keyboard = controls?.keyboard ?? true
   const swipe = controls?.swipe ?? true
+  const playKey = controls?.playKey ?? "p"
+  const quitKey = controls?.quitKey ?? "q"
   React.useEffect(
-    () => attachControls(controller, gridRef.current, { keyboard, swipe }),
-    [controller, keyboard, swipe]
+    () =>
+      attachControls(controller, gridRef.current, {
+        keyboard,
+        swipe,
+        playKey,
+        quitKey,
+      }),
+    [controller, keyboard, swipe, playKey, quitKey]
   )
 
   const playing = snapshot.status === "playing"
@@ -265,6 +281,17 @@ export function CommitChomp({
     gridTemplateColumns: `repeat(${snapshot.levels.length || 1}, minmax(0, 1fr))`,
   }
 
+  const [head, neck] = snapshot.snake
+  let facing = "right"
+  if (head && neck) {
+    let dx = head.x - neck.x
+    let dy = head.y - neck.y
+    // a jump of more than one cell means the snake wrapped around an edge
+    if (Math.abs(dx) > 1) dx = -Math.sign(dx)
+    if (Math.abs(dy) > 1) dy = -Math.sign(dy)
+    facing = dx === 1 ? "right" : dx === -1 ? "left" : dy === 1 ? "down" : "up"
+  }
+
   return (
     <div
       data-slot="commit-chomp"
@@ -329,6 +356,9 @@ export function CommitChomp({
                 return (
                   <div
                     key={`${x}-${y}`}
+                    data-head={
+                      head?.x === x && head.y === y ? facing : undefined
+                    }
                     className={cx("chomp-cell", classNames.cell)}
                     data-level={level}
                     data-snake={opacity === undefined ? undefined : ""}
@@ -354,28 +384,30 @@ export function CommitChomp({
       </div>
 
       <div className={cx("chomp-bar", classNames.bar)}>
-        {playing ? (
-          <button
-            type="button"
-            className={cx("chomp-btn", classNames.button)}
-            onClick={() => controller.stop()}
-          >
-            {text.quit}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className={cx("chomp-btn", classNames.button)}
-            data-primary=""
-            disabled={snapshot.total === 0}
-            onClick={(event) => {
-              event.currentTarget.blur() // so space or enter cannot press it mid-game
-              controller.start()
-            }}
-          >
-            {snapshot.status === "idle" ? text.play : text.playAgain}
-          </button>
-        )}
+        {showButtons &&
+          (playing ? (
+            <button
+              type="button"
+              className={cx("chomp-btn", classNames.button)}
+              onClick={() => controller.stop()}
+            >
+              {text.quit}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={cx("chomp-btn", classNames.button)}
+              data-primary=""
+              disabled={snapshot.total === 0}
+              onClick={(event) => {
+                event.currentTarget.blur() // so space or enter cannot press it mid-game
+                controller.start()
+              }}
+            >
+              {snapshot.status === "idle" ? text.play : text.playAgain}
+            </button>
+          ))}
+
         <span aria-live="polite" className="chomp-message">
           {message}
         </span>

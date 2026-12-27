@@ -179,6 +179,70 @@
   color: #fff;
 }
 
+.chomp-cell[data-snake] {
+  border-radius: var(--chomp-radius, 3px);
+}
+
+.chomp-cell[data-head] {
+  position: relative;
+  z-index: 1;
+  scale: 1.35;
+  border-radius: var(--chomp-radius, 3px);
+}
+
+.chomp-cell[data-head="down"] {
+  rotate: 90deg;
+}
+.chomp-cell[data-head="left"] {
+  rotate: 180deg;
+}
+.chomp-cell[data-head="up"] {
+  rotate: -90deg;
+}
+
+/* eyes */
+.chomp-cell[data-head]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 65% 27%,
+      var(--chomp-eye, Canvas) 0 14%,
+      transparent 17%
+    ),
+    radial-gradient(
+      circle at 65% 73%,
+      var(--chomp-eye, Canvas) 0 14%,
+      transparent 17%
+    );
+}
+
+/* tongue */
+.chomp-cell[data-head]::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 38%;
+  width: 55%;
+  height: 24%;
+  background: var(--chomp-tongue, #ef4444);
+  clip-path: polygon(0 20%, 100% 0, 65% 50%, 100% 100%, 0 80%);
+  animation: chomp-tongue 0.6s steps(1) infinite;
+}
+
+@keyframes chomp-tongue {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chomp-cell[data-head]::after {
+    animation: none;
+  }
+}
+
 /* by default the buttons only show on touch screens */
 .chomp-dpad[data-touch-only] {
   display: none;
