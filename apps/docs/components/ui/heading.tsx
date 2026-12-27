@@ -21,7 +21,7 @@ export function Heading({
       {...props}
       className={cn(
         "font-heading font-medium trim-both",
-        as === "h1" && "text-2xl tracking-wide",
+        as === "h1" && "text-2xl",
         as === "h2" && "text-xl",
         className
       )}

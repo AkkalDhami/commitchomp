@@ -8,10 +8,7 @@ export function Container({
 }: React.ComponentProps<"section">) {
   return (
     <section
-      className={cn(
-        `container mx-auto max-w-2xl`,
-        className
-      )}
+      className={cn(`container mx-auto max-w-2xl px-4`, className)}
       {...props}
     >
       {children}
