@@ -2,6 +2,8 @@
 
 Play snake on your GitHub contribution graph. Steer with the **keyboard**, **swipe**, or **on-screen buttons**.
 
+[View the website](https://commitchomp.vercel.app/)
+
 ## Install
 
 ```bash

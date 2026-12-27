@@ -6,7 +6,7 @@ import globals from "globals"
 import tseslint from "typescript-eslint"
 
 export default defineConfig(
-  globalIgnores(["dist"]),
+  globalIgnores(["**/dist", "**/dist/**"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
@@ -21,7 +21,7 @@ export default defineConfig(
     },
   },
   {
-    files: ["scripts/**/*.mjs"],
+    files: ["**/scripts/**/*.mjs"],
     languageOptions: { globals: globals.node },
   },
   prettier
