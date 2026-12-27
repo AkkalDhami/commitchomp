@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { SITE } from "@/lib/site"
 import { Metadata, Viewport } from "next"
 import { Footer } from "@/components/layouts/footer"
+import { Header } from "@/components/layouts/header"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -56,8 +57,11 @@ export default function RootLayout({
       )}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
-        <Footer />
+        <ThemeProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )

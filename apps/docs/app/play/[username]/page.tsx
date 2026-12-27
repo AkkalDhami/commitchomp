@@ -1,5 +1,10 @@
+import { buttonVariants } from "@/components/ui/button"
+import { Container } from "@/components/ui/container"
+import { Heading } from "@/components/ui/heading"
 import { parseTheme, parseYear, validUser } from "@/lib/params"
+import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr"
 import { CommitChomp } from "commitchomp/react"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 
 export default async function Play({
@@ -14,17 +19,57 @@ export default async function Play({
   const { theme, year } = await searchParams
 
   return (
-    <main>
-      <h1>{username}</h1>
-      <CommitChomp
-        username={username}
-        theme={parseTheme(theme)}
-        year={parseYear(year)}
-        showMonths
-        showTotal
-        showBest
-      />
-      <CommitChomp username={"akkaldhami"} showMonths showTotal showBest />
-    </main>
+    <Container className="space-y-8 py-6">
+      <Link
+        href="/"
+        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeftIcon size={24} className="size-4" /> Make your own
+      </Link>
+
+      <header className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://github.com/${username}.png?size=116`}
+            alt={username}
+            width={56}
+            height={56}
+            className="size-16 rounded-full border"
+          />
+          <div className="space-y-3">
+            <Heading as="h1">{username}</Heading>
+            <p className="text-sm text-muted-foreground">
+              Eat every commit without biting yourself.
+            </p>
+          </div>
+        </div>
+        <Link
+          href={`https://github.com/${username}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants({ variant: "outline", size: "sm" })}
+        >
+          GitHub profile
+          <ArrowUpRightIcon size={32} />
+        </Link>
+      </header>
+
+      <div className="p-2">
+        <CommitChomp
+          username={username}
+          theme={parseTheme(theme)}
+          year={parseYear(year)}
+          showMonths
+          showTotal
+          showBest
+        />
+      </div>
+
+      <p className="text-center text-sm text-muted-foreground">
+        Arrow keys or WASD to steer, Esc to quit. On a phone, swipe or use the
+        buttons.
+      </p>
+    </Container>
   )
 }

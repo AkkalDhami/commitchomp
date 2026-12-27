@@ -17,7 +17,9 @@ export async function GET(
     const svg = renderSvg(grid, {
       theme: parseTheme(query.get("theme")),
       mode: query.get("mode") === "dark" ? "dark" : "light",
+      animate: query.get("animate") !== "false",
     })
+
     return new Response(svg, {
       headers: {
         "Content-Type": "image/svg+xml",
