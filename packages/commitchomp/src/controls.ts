@@ -13,8 +13,14 @@ const KEYS: Record<string, Direction> = {
 }
 
 export type ControlOptions = {
+  /** whether to enable keyboard controls */
   keyboard?: boolean
+  /** whether to enable swipe controls (only on mobile devices) */
   swipe?: boolean
+  /** key that starts a game, or false to turn it off */
+  playKey?: string | false
+  /** key that quits a game (Esc always works) */
+  quitKey?: string | false
 }
 
 const SWIPE_DISTANCE = 16
@@ -28,19 +34,35 @@ export function attachControls(
   element: HTMLElement | null,
   options: ControlOptions = {}
 ): () => void {
-  const { keyboard = true, swipe = true } = options
+  const {
+    keyboard = true,
+    swipe = true,
+    playKey = "p",
+    quitKey = "q",
+  } = options
   const cleanups: (() => void)[] = []
   const playing = () => controller.getSnapshot().status === "playing"
 
   if (keyboard) {
     const onKey = (event: KeyboardEvent) => {
-      if (!playing() || event.metaKey || event.ctrlKey || event.altKey) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
       const target = event.target as HTMLElement | null
       if (target?.closest?.("input, textarea, select, [contenteditable]"))
         return
-      if (event.key === "Escape") return controller.stop()
-      const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
-      const dir = KEYS[key]
+      const key = event.key.toLowerCase()
+
+      if (!playing()) {
+        if (playKey && key === playKey.toLowerCase() && !event.repeat) {
+          event.preventDefault()
+          controller.start()
+        }
+        return
+      }
+
+      if (key === "escape" || (quitKey && key === quitKey.toLowerCase())) {
+        return controller.stop()
+      }
+      const dir = KEYS[event.key.length === 1 ? key : event.key]
       if (!dir) return
       event.preventDefault() // arrows must not scroll the page mid-game
       controller.turn(dir)
