@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site"
 import { Metadata, Viewport } from "next"
 import { Footer } from "@/components/layouts/footer"
 import { Header } from "@/components/layouts/header"
+import { Analytics } from "@vercel/analytics/next"
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -57,6 +58,7 @@ export default function RootLayout({
       )}
     >
       <body>
+        <Analytics />
         <ThemeProvider>
           <Header />
           <main>{children}</main>
