@@ -6,6 +6,19 @@ export type Cell = { count: number; level: number; date?: string }
 /** grid[column][row]. Columns are weeks, rows are weekdays (Sunday first). */
 export type Grid = Cell[][]
 
-export type Status = "idle" | "playing" | "over" | "won"
+export type Status = "idle" | "playing" | "paused" | "over" | "won"
+
+export const CELL_SHAPES = [
+  "rounded",
+  "square",
+  "circle",
+  "diamond",
+  "hexagon",
+  "triangle",
+] as const
+
+export type CellShape = (typeof CELL_SHAPES)[number]
+
+export type CrawlVariant = "horizontal" | "vertical"
 
 export const ROWS = 7
