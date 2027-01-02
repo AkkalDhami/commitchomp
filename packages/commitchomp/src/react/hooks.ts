@@ -10,7 +10,9 @@ import {
 } from "../index"
 
 export type UseContributionsOptions = {
+  /** The year to fetch contributions for. Defaults to "last" (the last year with contributions). */
   year?: number | "last"
+  /** The endpoint to fetch contributions from. Defaults to the community API. */
   endpoint?: string
 }
 
