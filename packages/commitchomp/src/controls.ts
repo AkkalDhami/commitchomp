@@ -17,7 +17,7 @@ export type ControlOptions = {
   keyboard?: boolean
   /** whether to enable swipe controls (only on mobile devices) */
   swipe?: boolean
-  /** key that starts a game, or false to turn it off */
+  /** key that starts, pauses, or resumes a game, or false to turn it off */
   playKey?: string | false
   /** key that quits a game (Esc always works) */
   quitKey?: string | false
@@ -50,18 +50,26 @@ export function attachControls(
       if (target?.closest?.("input, textarea, select, [contenteditable]"))
         return
       const key = event.key.toLowerCase()
+      const status = controller.getSnapshot().status
 
-      if (!playing()) {
-        if (playKey && key === playKey.toLowerCase() && !event.repeat) {
-          event.preventDefault()
-          controller.start()
-        }
+      if (
+        (status === "playing" || status === "paused") &&
+        (key === "escape" || (quitKey && key === quitKey.toLowerCase()))
+      ) {
+        event.preventDefault()
+        controller.stop()
         return
       }
 
-      if (key === "escape" || (quitKey && key === quitKey.toLowerCase())) {
-        return controller.stop()
+      if (playKey && key === playKey.toLowerCase() && !event.repeat) {
+        event.preventDefault()
+        if (status === "playing") controller.pause()
+        else if (status === "paused") controller.resume()
+        else controller.start()
+        return
       }
+
+      if (status !== "playing") return
       const dir = KEYS[event.key.length === 1 ? key : event.key]
       if (!dir) return
       event.preventDefault() // arrows must not scroll the page mid-game
