@@ -1,6 +1,8 @@
 dist/
 node_modules/
 .next/
+apps/docs/next-env.d.ts
+apps/docs/public/r/
 .turbo/
 coverage/
 pnpm-lock.yaml
