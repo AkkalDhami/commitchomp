@@ -5,6 +5,9 @@ import {
   tickDelay,
   turn,
   MIN_COLUMNS,
+  MAX_TICK,
+  MIN_TICK,
+  START_TICK,
   type Direction,
   type Game,
 } from "./engine"
@@ -22,6 +25,8 @@ export type Snapshot = {
 
 export type ControllerOptions = {
   wrap?: boolean
+  /** Milliseconds per move. Valid range: 70–1000. Default: 140. */
+  speed?: number
   onGameOver?: (result: { score: number; won: boolean }) => void
 }
 
@@ -30,6 +35,8 @@ export type Controller = {
   getSnapshot: () => Snapshot
   subscribe: (listener: () => void) => () => void
   start: () => void
+  pause: () => void
+  resume: () => void
   stop: () => void
   turn: (dir: Direction | Point) => void
   setGrid: (grid: Grid) => void
@@ -51,13 +58,23 @@ const sameGrid = (a: Grid, b: Grid) =>
     )
   )
 
+function validateOptions(options: ControllerOptions): ControllerOptions {
+  const speed = options.speed ?? START_TICK
+  if (!Number.isFinite(speed) || speed < MIN_TICK || speed > MAX_TICK) {
+    throw new RangeError(
+      `commitchomp: speed must be between ${MIN_TICK} and ${MAX_TICK} milliseconds`
+    )
+  }
+  return { ...options, speed }
+}
+
 /** Framework-free game controller: owns the timer, the state and the subscribers. */
 export function createController(
   initialGrid: Grid,
   initialOptions: ControllerOptions = {}
 ): Controller {
   let grid = initialGrid
-  let options = initialOptions
+  let options = validateOptions(initialOptions)
   let game: Game | null = null
   let status: Status = "idle"
   let version = 0
@@ -92,8 +109,14 @@ export function createController(
     listeners.forEach((listener) => listener())
   }
 
+  const schedule = () => {
+    if (game && status === "playing") {
+      timer = setTimeout(run, tickDelay(game, options.speed))
+    }
+  }
+
   const run = () => {
-    if (!game) return
+    if (!game || status !== "playing") return
     const result = step(game)
     if (result !== "ok") {
       status = result === "won" ? "won" : "over"
@@ -102,7 +125,7 @@ export function createController(
       return
     }
     emit()
-    timer = setTimeout(run, tickDelay(game))
+    schedule()
   }
 
   return {
@@ -117,7 +140,19 @@ export function createController(
       game = createGame(grid, { wrap: options.wrap })
       status = "playing"
       emit()
-      timer = setTimeout(run, tickDelay(game))
+      schedule()
+    },
+    pause() {
+      if (!game || status !== "playing") return
+      clearTimeout(timer)
+      status = "paused"
+      emit()
+    },
+    resume() {
+      if (!game || status !== "paused") return
+      status = "playing"
+      emit()
+      schedule()
     },
     stop() {
       clearTimeout(timer)
@@ -143,7 +178,13 @@ export function createController(
       emit()
     },
     setOptions(next) {
-      options = next
+      const validated = validateOptions(next)
+      const speedChanged = validated.speed !== options.speed
+      options = validated
+      if (speedChanged && status === "playing") {
+        clearTimeout(timer)
+        schedule()
+      }
     },
     destroy() {
       clearTimeout(timer)

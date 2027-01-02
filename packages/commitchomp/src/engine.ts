@@ -25,6 +25,12 @@ export type Game = {
 export const MIN_COLUMNS = 8
 export const START_TICK = 140 // ms per move, speeds up as the snake grows
 export const MIN_TICK = 70
+export const MAX_TICK = 1000
+export const SPEED_PRESETS = [
+  { label: "Slow", value: 220 },
+  { label: "Normal", value: START_TICK },
+  { label: "Fast", value: 90 },
+] as const
 
 export function createGame(grid: Grid, options: { wrap?: boolean } = {}): Game {
   if (grid.length < MIN_COLUMNS) {
@@ -106,6 +112,6 @@ export function step(game: Game): StepResult {
   return "ok"
 }
 
-export function tickDelay(game: Game): number {
-  return Math.max(MIN_TICK, START_TICK - game.snake.length * 0.35)
+export function tickDelay(game: Game, speed = START_TICK): number {
+  return Math.max(MIN_TICK, speed - game.snake.length * 0.35)
 }

@@ -8,14 +8,15 @@
 }
 
 .chomp-layout {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   column-gap: 0.5rem;
 }
-.chomp-layout[data-weekdays] {
+.chomp-layout:has(.chomp-weekdays) {
   grid-template-columns: auto minmax(0, 1fr);
 }
-.chomp-layout[data-weekdays] :is(.chomp-months, .chomp-board) {
+.chomp-layout:has(.chomp-weekdays) :is(.chomp-months, .chomp-grid) {
   grid-column: 2;
 }
 
@@ -92,6 +93,25 @@
 }
 .chomp-cell[data-snake] {
   background: var(--chomp-snake, currentColor);
+}
+
+.chomp[data-shape="square"] .chomp-cell {
+  border-radius: 0;
+}
+.chomp[data-shape="circle"] .chomp-cell {
+  border-radius: 50%;
+}
+.chomp[data-shape="diamond"] .chomp-cell {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.chomp[data-shape="hexagon"] .chomp-cell {
+  border-radius: 0;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.chomp[data-shape="triangle"] .chomp-cell {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .chomp-tooltip {
